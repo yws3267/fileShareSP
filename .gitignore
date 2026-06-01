@@ -1,0 +1,45 @@
+# 데이터베이스
+*.db
+*.sqlite
+*.sqlite3
+
+# 키/인증서 (절대 커밋 금지)
+*.pem
+*.key
+keys/
+ca/ca_*.pem
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+venv/
+env/
+.venv/
+
+# 환경 설정
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 업로드된 파일
+uploads/
+received/
+server_storage/
+
+# Flask
+instance/
+.flaskenv

@@ -1,0 +1,221 @@
+<!-- upload.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>파일 전송 — E2E 파일 공유</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-1: #0a0e1a;
+    --bg-2: #131826;
+    --card: #1a2138;
+    --border: #2a3552;
+    --teal: #06b6d4;
+    --teal-bright: #67e8f9;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', 'Inter', -apple-system, sans-serif;
+    background: var(--bg-1);
+    background-image:
+      radial-gradient(at 0% 0%, rgba(6,182,212,0.06) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(103,232,249,0.04) 0px, transparent 50%);
+    min-height: 100vh;
+    color: var(--text);
+  }
+  .top-bar {
+    border-bottom: 1px solid var(--border);
+    background: rgba(19,24,38,0.7);
+    backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .top-bar-inner {
+    max-width: 900px; margin: 0 auto;
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 1.5px;
+  }
+  .logo::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--teal); border-radius: 50%;
+    box-shadow: 0 0 8px var(--teal);
+  }
+  .nav-link {
+    color: var(--text-dim); text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    transition: color 0.15s;
+    margin-left: 16px;
+  }
+  .nav-link:hover { color: var(--teal); }
+  .container {
+    max-width: 560px; margin: 0 auto;
+    padding: 40px 24px;
+  }
+  h1 {
+    font-size: 24px; font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 14px; color: var(--text-dim);
+    margin-bottom: 28px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .field { margin-bottom: 18px; }
+  label {
+    display: block; font-size: 13px; font-weight: 500;
+    margin-bottom: 8px; color: var(--text-dim);
+  }
+  input[type="text"], input[type="file"], select {
+    width: 100%; padding: 12px 14px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px; font-family: inherit;
+    transition: border 0.15s, box-shadow 0.15s;
+  }
+  select:focus, input[type="text"]:focus {
+    outline: none; border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(6,182,212,0.15);
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+  }
+  input[type="file"] { padding: 10px; cursor: pointer; }
+  input[type="file"]::file-selector-button {
+    padding: 6px 12px;
+    background: var(--teal); border: none;
+    border-radius: 6px; color: white;
+    font-weight: 600; font-size: 12px; cursor: pointer;
+    margin-right: 10px; font-family: inherit;
+  }
+  button[type="submit"] {
+    width: 100%; padding: 13px;
+    background: linear-gradient(135deg, var(--teal) 0%, #0e7490 100%);
+    color: white; border: none; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.15s;
+    font-family: inherit;
+    margin-top: 6px;
+  }
+  button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(6,182,212,0.25);
+  }
+  .flash {
+    padding: 12px 14px;
+    background: rgba(6,182,212,0.1);
+    border-left: 3px solid var(--teal);
+    border-radius: 6px; margin-bottom: 18px;
+    font-size: 13px; color: var(--teal-bright);
+  }
+  .process-info {
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--bg-2);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .process-info b {
+    color: var(--teal-bright);
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 3px 0;
+  }
+  .step-num {
+    display: inline-block;
+    width: 18px; height: 18px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 10px;
+    line-height: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="logo">E2E Secure</div>
+      <div>
+        <a href="/inbox" class="nav-link">받은 파일함</a>
+        <a href="/logout" class="nav-link">로그아웃</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>파일 전송</h1>
+    <p class="subtitle">선택한 수신자만 파일을 복호화할 수 있습니다</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% for msg in messages %}<div class="flash">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+
+    <div class="card">
+      <form method="POST" enctype="multipart/form-data">
+        <div class="field">
+          <label>수신자</label>
+          {% if users %}
+            <select name="receiver" required>
+              <option value="">— 수신자 선택 —</option>
+              {% for u in users %}
+              <option value="{{ u['username'] }}">{{ u['username'] }}</option>
+              {% endfor %}
+            </select>
+          {% else %}
+            <input type="text" name="receiver" placeholder="수신자 이름 입력" required>
+          {% endif %}
+        </div>
+        <div class="field">
+          <label>파일 선택</label>
+          <input type="file" name="file" required>
+        </div>
+        <button type="submit">🔒 암호화 후 전송</button>
+      </form>
+
+      <div class="process-info">
+        <b>암호화 과정</b>
+        <div class="step"><span class="step-num">1</span> 수신자 인증서 검증 (CA 서명 확인)</div>
+        <div class="step"><span class="step-num">2</span> AES-256-GCM으로 파일 암호화 (세션키 K)</div>
+        <div class="step"><span class="step-num">3</span> K를 수신자 공개키로 RSA-OAEP 봉인</div>
+        <div class="step"><span class="step-num">4</span> 파일 해시에 RSA-PSS 전자서명</div>
+        <div class="step"><span class="step-num">5</span> 암호문 + 봉인된 K + 서명을 서버 저장</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
