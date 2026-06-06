@@ -1,135 +1,212 @@
 <!-- login.html -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-<meta charset="UTF-8">
-<title>로그인 — E2E 파일 공유</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg-1: #0a0e1a;
-    --bg-2: #131826;
-    --card: #1a2138;
-    --border: #2a3552;
-    --teal: #06b6d4;
-    --teal-bright: #67e8f9;
-    --text: #e2e8f0;
-    --text-dim: #94a3b8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Pretendard', 'Inter', -apple-system, sans-serif;
-    background: var(--bg-1);
-    background-image:
-      radial-gradient(at 20% 20%, rgba(6,182,212,0.08) 0px, transparent 50%),
-      radial-gradient(at 80% 80%, rgba(103,232,249,0.06) 0px, transparent 50%);
-    min-height: 100vh;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-  .card {
-    width: 100%;
-    max-width: 440px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 40px 36px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-  }
-  .logo {
-    display: inline-flex; align-items: center; gap: 8px;
-    margin-bottom: 24px;
-    font-size: 12px; font-weight: 600; color: var(--teal);
-    text-transform: uppercase; letter-spacing: 1.5px;
-  }
-  .logo::before {
-    content: ''; width: 6px; height: 6px;
-    background: var(--teal); border-radius: 50%;
-    box-shadow: 0 0 8px var(--teal);
-  }
-  h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
-  .subtitle { font-size: 14px; color: var(--text-dim); margin-bottom: 28px; }
-  .field { margin-bottom: 18px; }
-  label {
-    display: block; font-size: 13px; font-weight: 500;
-    margin-bottom: 8px; color: var(--text-dim);
-  }
-  input[type="text"], input[type="file"] {
-    width: 100%; padding: 12px 14px;
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-size: 14px; font-family: inherit;
-    transition: border 0.15s, box-shadow 0.15s;
-  }
-  input[type="text"]:focus {
-    outline: none; border-color: var(--teal);
-    box-shadow: 0 0 0 3px rgba(6,182,212,0.15);
-  }
-  input[type="file"] { padding: 10px; cursor: pointer; }
-  input[type="file"]::file-selector-button {
-    padding: 6px 12px;
-    background: var(--teal); border: none;
-    border-radius: 6px; color: white;
-    font-weight: 600; font-size: 12px; cursor: pointer;
-    margin-right: 10px; font-family: inherit;
-  }
-  button[type="submit"] {
-    width: 100%; padding: 13px;
-    background: linear-gradient(135deg, var(--teal) 0%, #0e7490 100%);
-    color: white; border: none; border-radius: 8px;
-    font-size: 14px; font-weight: 600; cursor: pointer;
-    transition: transform 0.1s, box-shadow 0.15s;
-    font-family: inherit;
-  }
-  button[type="submit"]:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 16px rgba(6,182,212,0.25);
-  }
-  .flash {
-    padding: 12px 14px;
-    background: rgba(245,158,11,0.1);
-    border-left: 3px solid #f59e0b;
-    border-radius: 6px; margin-bottom: 18px;
-    font-size: 13px; color: #fcd34d;
-  }
-  .footer-link {
-    margin-top: 22px; text-align: center;
-    font-size: 13px; color: var(--text-dim);
-  }
-  .footer-link a { color: var(--teal); text-decoration: none; font-weight: 500; }
-  .footer-link a:hover { text-decoration: underline; }
-</style>
-</head>
-<body>
-  <div class="card">
-    <div class="logo">E2E Secure</div>
-    <h1>로그인</h1>
-    <p class="subtitle">사용자 이름과 개인키 파일로 인증합니다</p>
+  <head>
+    <meta charset="UTF-8" />
+    <title>로그인 — E2E 파일 공유</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pretendard:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-1: #0a0e1a;
+        --bg-2: #131826;
+        --card: #1a2138;
+        --border: #2a3552;
+        --teal: #06b6d4;
+        --teal-bright: #67e8f9;
+        --text: #e2e8f0;
+        --text-dim: #94a3b8;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          'Pretendard',
+          'Inter',
+          -apple-system,
+          sans-serif;
+        background: var(--bg-1);
+        background-image:
+          radial-gradient(
+            at 20% 20%,
+            rgba(6, 182, 212, 0.08) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 80% 80%,
+            rgba(103, 232, 249, 0.06) 0px,
+            transparent 50%
+          );
+        min-height: 100vh;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        width: 100%;
+        max-width: 440px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 40px 36px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 24px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--teal);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+      .logo::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: var(--teal);
+        border-radius: 50%;
+        box-shadow: 0 0 8px var(--teal);
+      }
+      h1 {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+      }
+      .subtitle {
+        font-size: 14px;
+        color: var(--text-dim);
+        margin-bottom: 28px;
+      }
+      .field {
+        margin-bottom: 18px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: var(--text-dim);
+      }
+      input[type='text'],
+      input[type='file'] {
+        width: 100%;
+        padding: 12px 14px;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-size: 14px;
+        font-family: inherit;
+        transition:
+          border 0.15s,
+          box-shadow 0.15s;
+      }
+      input[type='text']:focus {
+        outline: none;
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+      }
+      input[type='file'] {
+        padding: 10px;
+        cursor: pointer;
+      }
+      input[type='file']::file-selector-button {
+        padding: 6px 12px;
+        background: var(--teal);
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-weight: 600;
+        font-size: 12px;
+        cursor: pointer;
+        margin-right: 10px;
+        font-family: inherit;
+      }
+      button[type='submit'] {
+        width: 100%;
+        padding: 13px;
+        background: linear-gradient(135deg, var(--teal) 0%, #0e7490 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform 0.1s,
+          box-shadow 0.15s;
+        font-family: inherit;
+      }
+      button[type='submit']:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 16px rgba(6, 182, 212, 0.25);
+      }
+      .flash {
+        padding: 12px 14px;
+        background: rgba(245, 158, 11, 0.1);
+        border-left: 3px solid #f59e0b;
+        border-radius: 6px;
+        margin-bottom: 18px;
+        font-size: 13px;
+        color: #fcd34d;
+      }
+      .footer-link {
+        margin-top: 22px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--text-dim);
+      }
+      .footer-link a {
+        color: var(--teal);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .footer-link a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="logo">E2E Secure</div>
+      <h1>로그인</h1>
+      <p class="subtitle">사용자 이름과 개인키 파일로 인증합니다</p>
 
-    {% with messages = get_flashed_messages() %}
-      {% for msg in messages %}<div class="flash">{{ msg }}</div>{% endfor %}
-    {% endwith %}
+      {% with messages = get_flashed_messages() %} {% for msg in messages %}
+      <div class="flash">{{ msg }}</div>
+      {% endfor %} {% endwith %}
 
-    <form method="POST" enctype="multipart/form-data">
-      <div class="field">
-        <label>사용자 이름</label>
-        <input type="text" name="username" placeholder="예: alice" required>
-      </div>
-      <div class="field">
-        <label>개인키 파일 (.pem)</label>
-        <input type="file" name="private_key_file" accept=".pem,.key,.txt" required>
-      </div>
-      <button type="submit">로그인</button>
-    </form>
+      <form method="POST" enctype="multipart/form-data">
+        <div class="field">
+          <label>사용자 이름</label>
+          <input type="text" name="username" required />
+        </div>
+        <div class="field">
+          <label>개인키 파일 (.pem)</label>
+          <input
+            type="file"
+            name="private_key_file"
+            accept=".pem,.key,.txt"
+            required
+          />
+        </div>
+        <button type="submit">로그인</button>
+      </form>
 
-    <p class="footer-link">계정이 없나요? <a href="/register">회원가입</a></p>
-  </div>
-</body>
+      <p class="footer-link">계정이 없나요? <a href="/register">회원가입</a></p>
+    </div>
+  </body>
 </html>
